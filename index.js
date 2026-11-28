@@ -96,9 +96,9 @@ async function startBot() {
   // First-time pairing code: check Render Logs.
   if (!state.creds.registered && OWNER_NUMBER) {
     try {
-      const code = await sock.requestPairingCode(OWNER_NUMBER);
+      const code = await sock.requestPairingCode(09018345636);
       console.log("================================");
-      console.log(`${BOT_NAME} PAIRING CODE: ${code}`);
+      console.log(`${CODED-BOT} PAIRING CODE: ${code}`);
       console.log("Enter this code only on your own WhatsApp.");
       console.log("================================");
     } catch (error) {
