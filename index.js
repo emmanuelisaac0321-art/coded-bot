@@ -20,7 +20,7 @@ const OWNER_NUMBER = (
   process.env.OWNER_NUMBER || "2349018345636"
 ).replace(/\D/g, "");
 
-const DATA_DIR = process.env.DATA_DIR || "/var/data";
+const DATA_DIR = process.env.DATA_DIR || "/var/data/codedbot";
 const AUTH_DIR = path.join(DATA_DIR, "auth-new");
 const ARCHIVE_FILE = path.join(DATA_DIR, "archive.json");
 
