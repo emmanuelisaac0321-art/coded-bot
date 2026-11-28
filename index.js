@@ -293,20 +293,17 @@ async function startBot() {
 
         const { command, args } = getCommand(text);
         
-      // PRIVATE / PUBLIC MODE
-
-      // Ignore non-owner commands when bot is private
-      if (botMode === "private" && !isOwner(sender)) {
-        continue;
-      }
-
-      // Change bot mode
+      // BOT MODE COMMANDS — process these first
       if (command === "private" || command === "public") {
-        if (!isOwner(sender)) {
+        const ownerNumber = String(OWNER_NUMBER).replace(/\D/g, "");
+        const senderNumber = String(sender).split("@")[0].replace(/\D/g, "");
+
+        const owner = msg.key.fromMe || senderNumber === ownerNumber;
+
+        if (!owner) {
           await sock.sendMessage(chat, {
             text: "Only the bot owner can change bot mode."
           }, { quoted: msg });
-
           continue;
         }
 
@@ -315,12 +312,22 @@ async function startBot() {
 
         await sock.sendMessage(chat, {
           text: botMode === "private"
-            ? "🔒 CODED BOT is now PRIVATE.\nOnly the owner can use commands."
-            : "🌐 CODED BOT is now PUBLIC.\nEveryone can use commands."
+            ? "🔒 CODED BOT is now PRIVATE. Only the owner can use commands."
+            : "🌐 CODED BOT is now PUBLIC. Everyone can use commands."
         }, { quoted: msg });
 
         continue;
       }
+
+      // PRIVATE MODE — block non-owner commands
+      const ownerNumber = String(OWNER_NUMBER).replace(/\D/g, "");
+      const senderNumber = String(sender).split("@")[0].replace(/\D/g, "");
+      const owner = msg.key.fromMe || senderNumber === ownerNumber;
+
+      if (botMode === "private" && !owner) {
+        continue;
+      }
+        
 
         // =================================
         // ARCHIVE TEXT MESSAGES
