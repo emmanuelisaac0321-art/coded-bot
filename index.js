@@ -32,21 +32,6 @@ const openai = OPENAI_API_KEY
 
 // Create folders
 fs.mkdirSync(AUTH_DIR, { recursive: true });
-const MODE_FILE = path.join(DATA_DIR, "bot-mode.json");
-
-let botMode = "public";
-
-try {
-  const savedMode = JSON.parse(
-    fs.readFileSync(MODE_FILE, "utf8")
-  );
-
-  if (savedMode.mode === "private") {
-    botMode = "private";
-  }
-} catch {
-  botMode = "public";
-}
 
 function saveBotMode() {
   fs.writeFileSync(
