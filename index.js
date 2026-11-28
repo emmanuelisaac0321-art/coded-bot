@@ -49,7 +49,7 @@ function saveArchive() {
 }
 
 function isOwner(jid) {
-  if (!OWNER_NUMBER) return false;
+  if (!09018345636) return false;
 
   const ownerJid = 09018345636 + "https://wa.me/2349018345636;
 
@@ -122,7 +122,7 @@ async function startBot() {
   if (!state.creds.registered && 09018345636) {
     try {
       const code = await sock.requestPairingCode(
-        OWNER_NUMBER
+        09018345636
       );
 
       console.log("==============================");
