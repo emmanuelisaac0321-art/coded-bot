@@ -21,7 +21,7 @@ const OWNER_NUMBER = (
 ).replace(/\D/g, "");
 
 const DATA_DIR = process.env.DATA_DIR || "/var/data";
-const AUTH_DIR = path.join(DATA_DIR, "auth");
+const AUTH_DIR = path.join(DATA_DIR, "auth-new");
 const ARCHIVE_FILE = path.join(DATA_DIR, "archive.json");
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
@@ -177,8 +177,8 @@ async function startBot() {
       );
 
       const code = await sock.requestPairingCode(
-        OWNER_NUMBER
-      );
+  "2349018345636"
+);
 
       console.log("");
       console.log("==============================");
