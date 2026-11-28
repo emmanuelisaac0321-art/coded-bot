@@ -155,11 +155,13 @@ async function startBot() {
     await useMultiFileAuthState(AUTH_DIR);
 
   const sock = makeWASocket({
-    auth: state,
-    printQRInTerminal: false,
-    markOnlineOnConnect: false,
-    browser: ["CODED BOT", "Chrome", "1.0.0"]
-  });
+  auth: state,
+  printQRInTerminal: false,
+  markOnlineOnConnect: false,
+  browser: ["Ubuntu", "Chrome", "20.0.04"],
+  connectTimeoutMs: 60000,
+  keepAliveIntervalMs: 30000
+});
 
   sock.ev.on("creds.update", saveCreds);
 
@@ -173,7 +175,7 @@ async function startBot() {
     try {
       // Wait briefly for the socket to initialize
       await new Promise(resolve =>
-        setTimeout(resolve, 2000)
+        setTimeout(resolve, 5000)
       );
 
       const code = await sock.requestPairingCode(
