@@ -276,8 +276,9 @@ async function startBot() {
         const chat = msg.key.remoteJid;
         if (!chat) continue;
 
-        const sender =
-          msg.key.participant || chat;
+        const sender = msg.key.fromMe
+  ? OWNER_NUMBER
+  : (msg.key.participant || chat);
 
         const text = getText(msg);
         if (!text) continue;
