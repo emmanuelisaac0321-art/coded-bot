@@ -33,6 +33,30 @@ const openai = OPENAI_API_KEY
 // Create folders
 fs.mkdirSync(AUTH_DIR, { recursive: true });
 
+const MODE_FILE = path.join(DATA_DIR, "bot-mode.json");
+
+let botMode = "public";
+
+try {
+  const savedMode = JSON.parse(
+    fs.readFileSync(MODE_FILE, "utf8")
+  );
+
+  if (savedMode.mode === "private") {
+    botMode = "private";
+  }
+} catch {
+  botMode = "public";
+}
+
+function saveBotMode() {
+  fs.writeFileSync(
+    MODE_FILE,
+    JSON.stringify({ mode: botMode }, null, 2)
+  );
+}
+
+
 // =================================
 // RENDER WEB SERVER
 // =================================
@@ -284,6 +308,35 @@ async function startBot() {
         if (!text) continue;
 
         const { command, args } = getCommand(text);
+        
+      // PRIVATE / PUBLIC MODE
+
+      // Ignore non-owner commands when bot is private
+      if (botMode === "private" && !isOwner(sender)) {
+        continue;
+      }
+
+      // Change bot mode
+      if (command === "private" || command === "public") {
+        if (!isOwner(sender)) {
+          await sock.sendMessage(chat, {
+            text: "Only the bot owner can change bot mode."
+          }, { quoted: msg });
+
+          continue;
+        }
+
+        botMode = command;
+        saveBotMode();
+
+        await sock.sendMessage(chat, {
+          text: botMode === "private"
+            ? "🔒 CODED BOT is now PRIVATE.\nOnly the owner can use commands."
+            : "🌐 CODED BOT is now PUBLIC.\nEveryone can use commands."
+        }, { quoted: msg });
+
+        continue;
+      }
 
         // =================================
         // ARCHIVE TEXT MESSAGES
