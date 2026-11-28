@@ -634,47 +634,4 @@ startBot().catch(error => {
   );
 });
 
-let botMode = "public";
 
-function saveBotMode() {
-  try {
-    const fs = require("fs");
-    const path = require("path");
-
-    const modeFile = path.join(DATA_DIR, "botmode.json");
-
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-
-    fs.writeFileSync(
-      modeFile,
-      JSON.stringify({ botMode }, null, 2)
-    );
-  } catch (error) {
-    console.error("Failed to save bot mode:", error.message);
-  }
-}
-
-function loadBotMode() {
-  try {
-    const fs = require("fs");
-    const path = require("path");
-
-    const modeFile = path.join(DATA_DIR, "botmode.json");
-
-    if (fs.existsSync(modeFile)) {
-      const data = JSON.parse(
-        fs.readFileSync(modeFile, "utf8")
-      );
-
-      if (data.botMode === "public" || data.botMode === "private") {
-        botMode = data.botMode;
-      }
-    }
-  } catch (error) {
-    console.error("Failed to load bot mode:", error.message);
-  }
-}
-
-loadBotMode();
-
-  
