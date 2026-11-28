@@ -101,9 +101,7 @@ async function startBot() {
       console.log(`${BOT_NAME} PAIRING CODE: ${code}`);
       console.log("Enter this code only on your own WhatsApp.");
       console.log("================================");
-    } catch (error) {
-      console.error("Pairing code error:", error.message);
-    }
+  
   }
 
   sock.ev.on("connection.update", update => {
