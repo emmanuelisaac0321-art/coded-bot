@@ -269,7 +269,9 @@ async function startBot() {
     for (const msg of messages) {
       try {
         if (!msg.message) continue;
-        if (msg.key.fromMe) continue;
+        if (msg.key.fromMe && !getText(msg).trim().startsWith(".")) {
+  continue;
+        }
 
         const chat = msg.key.remoteJid;
         if (!chat) continue;
